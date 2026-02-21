@@ -1,0 +1,54 @@
+<!-- Multi-step Form Wizard Component -->
+<!-- Usage: Copy HTML + CSS, update step count and labels as needed -->
+
+<style>
+.progress-wrap { background: white; border-radius: 12px 12px 0 0; padding: 20px 24px 0; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+.steps { display: flex; gap: 0; }
+.step { flex: 1; text-align: center; padding: 10px 4px; position: relative; }
+.step::after { content: ''; position: absolute; top: 18px; left: 60%; width: 80%; height: 2px; background: #e0e0e0; }
+.step:last-child::after { display: none; }
+.step-dot { width: 28px; height: 28px; border-radius: 50%; background: #e0e0e0; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #999; position: relative; z-index: 1; transition: all 0.3s; }
+.step.active .step-dot { background: #2d5a1b; color: white; }
+.step.done .step-dot { background: #8bc34a; color: white; }
+.step.done::after { background: #8bc34a; }
+.step-label { font-size: 11px; color: #aaa; margin-top: 4px; }
+.step.active .step-label { color: #2d5a1b; font-weight: 600; }
+@media (max-width: 520px) { .step-label { display: none; } }
+</style>
+
+<div class="progress-wrap">
+  <div class="steps">
+    <div class="step active" id="s1">
+      <div class="step-dot">1</div>
+      <div class="step-label">Step One</div>
+    </div>
+    <div class="step" id="s2">
+      <div class="step-dot">2</div>
+      <div class="step-label">Step Two</div>
+    </div>
+    <div class="step" id="s3">
+      <div class="step-dot">3</div>
+      <div class="step-label">Step Three</div>
+    </div>
+    <div class="step" id="s4">
+      <div class="step-dot">4</div>
+      <div class="step-label">Step Four</div>
+    </div>
+    <div class="step" id="s5">
+      <div class="step-dot">5</div>
+      <div class="step-label">Review</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// To advance to next step:
+function goToStep(n) {
+  // Mark current as done
+  document.querySelector('.step.active').classList.remove('active');
+  document.querySelector('.step.active').classList.add('done');
+  
+  // Activate target step
+  document.getElementById('s' + n).classList.add('active');
+}
+</script>

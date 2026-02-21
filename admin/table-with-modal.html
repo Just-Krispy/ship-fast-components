@@ -1,0 +1,76 @@
+<!-- Admin Table + Detail Modal Component -->
+<!-- Usage: Populate table rows, modal opens on "View" click -->
+
+<style>
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; color: #999; padding: 10px 14px; border-bottom: 2px solid: #f0f0f0; letter-spacing: 0.5px; }
+td { padding: 12px 14px; border-bottom: 1px solid #f5f5f5; font-size: 14px; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+.btn-view { padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid #2d5a1b; color: #2d5a1b; background: none; }
+.btn-view:hover { background: #2d5a1b; color: white; }
+
+/* Modal */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; }
+.modal.open { display: flex; }
+.modal-box { background: white; border-radius: 16px; padding: 28px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; }
+.modal-box h3 { font-size: 18px; font-weight: 700; color: #2d5a1b; margin-bottom: 16px; }
+.modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+.modal-btns button { flex: 1; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; font-size: 14px; }
+.btn-close { background: #f0f0f0; color: #666; }
+.btn-save { background: #2d5a1b; color: white; }
+</style>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody">
+    <tr>
+      <td>#001</td>
+      <td>John Farmer</td>
+      <td><span style="background:#d4edda;color:#155724;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600">Active</span></td>
+      <td style="color:#aaa;font-size:12px">2026-02-19</td>
+      <td><button class="btn-view" onclick="openModal('001')">View</button></td>
+    </tr>
+    <!-- Add more rows here -->
+  </tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Record Detail</h3>
+    <div id="modalContent">
+      <p>Details go here...</p>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-close" onclick="closeModal()">Close</button>
+      <button class="btn-save" onclick="saveModal()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById('modalTitle').textContent = 'Record #' + id;
+  document.getElementById('modalContent').innerHTML = '<p>Viewing record ' + id + '</p>';
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function saveModal() {
+  // Save logic here
+  alert('Saved!');
+  closeModal();
+}
+</script>
