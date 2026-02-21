@@ -1,0 +1,171 @@
+<!-- Button Component Library -->
+<!-- Usage: Copy styles, use class names on <button> or <a> elements -->
+
+<style>
+.btn { 
+  display: inline-block;
+  padding: 10px 20px; 
+  border-radius: 8px; 
+  font-size: 14px; 
+  font-weight: 600; 
+  cursor: pointer; 
+  border: none; 
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+/* Primary (Farm Credit green) */
+.btn-primary { 
+  background: #2d5a1b; 
+  color: white; 
+}
+.btn-primary:hover { 
+  background: #3d7a25; 
+}
+
+/* Secondary (outline) */
+.btn-secondary { 
+  background: #f0f7ea; 
+  color: #2d5a1b; 
+  border: 1.5px solid #c8e6a0; 
+}
+.btn-secondary:hover { 
+  background: #e0f0d0; 
+}
+
+/* Danger (destructive actions) */
+.btn-danger { 
+  background: #dc3545; 
+  color: white; 
+}
+.btn-danger:hover { 
+  background: #c82333; 
+}
+
+/* Ghost (transparent with border) */
+.btn-ghost { 
+  background: transparent; 
+  color: #2d5a1b; 
+  border: 1.5px solid #2d5a1b; 
+}
+.btn-ghost:hover { 
+  background: #2d5a1b; 
+  color: white; 
+}
+
+/* Link style */
+.btn-link { 
+  background: none; 
+  color: #2d5a1b; 
+  padding: 0; 
+  border: none;
+  text-decoration: underline;
+}
+.btn-link:hover { 
+  color: #3d7a25; 
+}
+
+/* Size variants */
+.btn-sm { 
+  padding: 6px 14px; 
+  font-size: 13px; 
+}
+
+.btn-lg { 
+  padding: 14px 28px; 
+  font-size: 16px; 
+  font-weight: 700;
+}
+
+/* Full width */
+.btn-block { 
+  display: block; 
+  width: 100%; 
+}
+
+/* Disabled state */
+.btn:disabled, .btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Icon buttons */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Loading state */
+.btn-loading {
+  position: relative;
+  color: transparent;
+}
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+</style>
+
+<!-- Primary buttons -->
+<button class="btn btn-primary">Save Changes</button>
+<button class="btn btn-primary btn-lg">Get Started</button>
+<button class="btn btn-primary btn-sm">Small Button</button>
+
+<br/><br/>
+
+<!-- Secondary / Ghost -->
+<button class="btn btn-secondary">Cancel</button>
+<button class="btn btn-ghost">Learn More</button>
+<button class="btn btn-link">View Details</button>
+
+<br/><br/>
+
+<!-- Danger -->
+<button class="btn btn-danger">Delete Account</button>
+<button class="btn btn-danger btn-sm">Remove</button>
+
+<br/><br/>
+
+<!-- Icon buttons -->
+<button class="btn btn-primary btn-icon">
+  <span>📎</span>
+  <span>Upload File</span>
+</button>
+
+<button class="btn btn-secondary btn-icon">
+  <span>🔍</span>
+  <span>Search</span>
+</button>
+
+<br/><br/>
+
+<!-- States -->
+<button class="btn btn-primary" disabled>Disabled</button>
+<button class="btn btn-primary btn-loading">Loading</button>
+
+<br/><br/>
+
+<!-- Full width -->
+<button class="btn btn-primary btn-block">Continue</button>
+
+<!-- Button groups -->
+<div style="display:flex;gap:8px;margin-top:16px">
+  <button class="btn btn-primary" style="flex:1">Approve</button>
+  <button class="btn btn-danger" style="flex:1">Decline</button>
+</div>
