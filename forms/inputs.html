@@ -1,0 +1,349 @@
+<!-- Form Input Component Library -->
+<!-- Usage: Copy styles + HTML for production-ready form inputs -->
+
+<style>
+/* Base input styles */
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.input-label .required {
+  color: #e74c3c;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.input:focus {
+  border-color: #2d5a1b;
+}
+
+.input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input.error {
+  border-color: #dc3545;
+}
+
+.input.success {
+  border-color: #28a745;
+}
+
+/* Input with icon */
+.input-icon-wrap {
+  position: relative;
+}
+
+.input-icon-wrap .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 16px;
+}
+
+.input-icon-wrap .input {
+  padding-left: 44px;
+}
+
+/* Input help text */
+.input-help {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.input-error-text {
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.input-success-text {
+  font-size: 12px;
+  color: #28a745;
+  margin-top: 4px;
+}
+
+/* Textarea */
+textarea.input {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Select */
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23666' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+/* Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #2d5a1b;
+}
+
+.checkbox-label {
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+/* Radio */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.radio {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #2d5a1b;
+}
+
+.radio-label {
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+/* Toggle switch */
+.toggle-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #ccc;
+  border-radius: 26px;
+  transition: 0.3s;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: #2d5a1b;
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+  transform: translateX(22px);
+}
+
+/* Input group (inline) */
+.input-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.input-inline .input {
+  flex: 1;
+}
+
+/* Search input */
+.search-input {
+  position: relative;
+}
+
+.search-input .input {
+  padding-left: 40px;
+  padding-right: 14px;
+}
+
+.search-input::before {
+  content: "🔍";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+</style>
+
+<!-- Text Input -->
+<div class="input-group">
+  <label class="input-label">Email Address <span class="required">*</span></label>
+  <input type="email" class="input" placeholder="you@example.com"/>
+  <div class="input-help">We'll never share your email with anyone.</div>
+</div>
+
+<!-- Input with Icon -->
+<div class="input-group">
+  <label class="input-label">Phone Number</label>
+  <div class="input-icon-wrap">
+    <span class="icon">📞</span>
+    <input type="tel" class="input" placeholder="(573) 555-0000"/>
+  </div>
+</div>
+
+<!-- Error State -->
+<div class="input-group">
+  <label class="input-label">Username</label>
+  <input type="text" class="input error" value="ab" placeholder="Username"/>
+  <div class="input-error-text">Username must be at least 3 characters</div>
+</div>
+
+<!-- Success State -->
+<div class="input-group">
+  <label class="input-label">Password</label>
+  <input type="password" class="input success" value="••••••••"/>
+  <div class="input-success-text">✓ Strong password</div>
+</div>
+
+<!-- Textarea -->
+<div class="input-group">
+  <label class="input-label">Message</label>
+  <textarea class="input" placeholder="Tell us about your farm..."></textarea>
+</div>
+
+<!-- Select -->
+<div class="input-group">
+  <label class="input-label">Farm Type</label>
+  <select class="input">
+    <option value="">Select type...</option>
+    <option>Row Crops</option>
+    <option>Livestock</option>
+    <option>Dairy</option>
+    <option>Mixed</option>
+  </select>
+</div>
+
+<!-- Checkbox -->
+<label class="checkbox-group">
+  <input type="checkbox" class="checkbox"/>
+  <span class="checkbox-label">I agree to the terms and conditions</span>
+</label>
+
+<label class="checkbox-group">
+  <input type="checkbox" class="checkbox" checked/>
+  <span class="checkbox-label">Send me email updates about my application</span>
+</label>
+
+<!-- Radio Buttons -->
+<div class="input-group">
+  <label class="input-label">Account Type</label>
+  <div class="radio-group">
+    <label class="radio-option">
+      <input type="radio" name="account" class="radio" checked/>
+      <span class="radio-label">Individual</span>
+    </label>
+    <label class="radio-option">
+      <input type="radio" name="account" class="radio"/>
+      <span class="radio-label">Business</span>
+    </label>
+    <label class="radio-option">
+      <input type="radio" name="account" class="radio"/>
+      <span class="radio-label">Partnership</span>
+    </label>
+  </div>
+</div>
+
+<!-- Toggle Switch -->
+<div class="toggle-group">
+  <span style="font-size:14px;color:#555">Email Notifications</span>
+  <label class="toggle-switch">
+    <input type="checkbox" checked/>
+    <span class="toggle-slider"></span>
+  </label>
+</div>
+
+<div class="toggle-group">
+  <span style="font-size:14px;color:#555">SMS Alerts</span>
+  <label class="toggle-switch">
+    <input type="checkbox"/>
+    <span class="toggle-slider"></span>
+  </label>
+</div>
+
+<!-- Search Input -->
+<div class="input-group">
+  <div class="search-input">
+    <input type="text" class="input" placeholder="Search applications..."/>
+  </div>
+</div>
+
+<!-- Inline Inputs -->
+<div class="input-group">
+  <label class="input-label">Name</label>
+  <div class="input-inline">
+    <input type="text" class="input" placeholder="First"/>
+    <input type="text" class="input" placeholder="Last"/>
+  </div>
+</div>
+
+<!-- Disabled Input -->
+<div class="input-group">
+  <label class="input-label">Loan Number (Auto-generated)</label>
+  <input type="text" class="input" value="FC-2025-0042" disabled/>
+</div>
