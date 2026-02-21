@@ -1,0 +1,221 @@
+<!-- Modal / Dialog Component -->
+<!-- Usage: Copy HTML + CSS + JS, trigger with openModal() function -->
+
+<style>
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+/* Modal box */
+.modal-box {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s;
+  position: relative;
+}
+
+/* Large modal variant */
+.modal-box.modal-lg {
+  max-width: 800px;
+}
+
+/* Small modal variant */
+.modal-box.modal-sm {
+  max-width: 360px;
+}
+
+/* Modal header */
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d5a1b;
+  margin: 0;
+  flex: 1;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #aaa;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.modal-close:hover {
+  background: #f0f0f0;
+  color: #666;
+}
+
+/* Modal body */
+.modal-body {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Modal footer */
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal-footer .btn {
+  min-width: 100px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 520px) {
+  .modal-box {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+  }
+  
+  .modal-footer .btn {
+    width: 100%;
+  }
+}
+</style>
+
+<!-- Button to trigger modal -->
+<button class="btn btn-primary" onclick="openModal('exampleModal')">Open Modal</button>
+
+<!-- Modal HTML -->
+<div class="modal-overlay" id="exampleModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title">Confirm Action</h3>
+      <button class="modal-close" onclick="closeModal('exampleModal')">×</button>
+    </div>
+    
+    <div class="modal-body">
+      <p>Are you sure you want to proceed with this action? This operation cannot be undone.</p>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('exampleModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmAction()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Large modal example -->
+<button class="btn btn-secondary" onclick="openModal('largeModal')" style="margin-left:10px">Large Modal</button>
+
+<div class="modal-overlay" id="largeModal">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3 class="modal-title">Application Details</h3>
+      <button class="modal-close" onclick="closeModal('largeModal')">×</button>
+    </div>
+    
+    <div class="modal-body">
+      <p><strong>Applicant:</strong> John Farmer</p>
+      <p><strong>Farm:</strong> Farmer Family Farms (450 acres, Row Crops)</p>
+      <p><strong>Loan Request:</strong> $275,000 for equipment purchase</p>
+      <p><strong>Status:</strong> <span class="badge badge-warning">Under Review</span></p>
+      
+      <hr style="margin:16px 0;border:none;border-top:1px solid #f0f0f0"/>
+      
+      <p style="margin-top:12px"><strong>Staff Notes:</strong></p>
+      <textarea style="width:100%;min-height:80px;padding:10px;border:1.5px solid #ddd;border-radius:8px;font-family:inherit;margin-top:6px" placeholder="Add internal notes..."></textarea>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn btn-danger">Decline</button>
+      <button class="btn btn-primary">Approve</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden'; // Prevent background scroll
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = ''; // Restore scroll
+}
+
+// Close modal when clicking outside
+document.querySelectorAll('.modal-overlay').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal(modal.id);
+    }
+  });
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(modal => {
+      closeModal(modal.id);
+    });
+  }
+});
+
+function confirmAction() {
+  alert('Action confirmed!');
+  closeModal('exampleModal');
+}
+</script>
